@@ -1,19 +1,18 @@
 /* Add your custom CSS here */
 .section-selector-1 > p { color: var(--purple-800) }
-.section-selector-2 { background-color: #eeadcd }
+.section-selector-2 { background-color: var(--pink-200) }
 .section-selector-2 h2 { color: var(--red-700) }
-.section-selector-3 { background-color: #d1e6dd }
+.section-selector-3 { background-color: var(--green-200) }
 .section-selector-3 h2 { color: var(--green-700) }
-.section-selector-4 { background-color: #8c68cc }
+.section-selector-4 { background-color: var(--purple-800) }
 .section-selector-4 h2 { color: var(--white-000) }
 .section-selector-4 .col-text p { color: var(--white-000) }
-.section-selector-5 { background-color: #fff3cd }
+.section-selector-5 { background-color: var(--yellow-200) }
 .section-selector-5 h2 { color: var(--yellow-600) }
 
 
 body { font-family: 'Neucha', cursive }
-.smoothies-hero { min-height: clamp(24rem, 36vw, 46rem) }
-header h1 { font-size: clamp(3rem, 6vw, 6rem) }
+header h1 { font-size: var(--font-size-xxxl) }
 header h2 { font-size: var(--font-size-xxl) }
 
 header h1, header h2 { letter-spacing: -1px }
