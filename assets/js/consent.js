@@ -1,6 +1,24 @@
-const privacyUrl = document.currentScript.dataset.privacyUrl;
+const consentScript = document.currentScript;
+const privacyUrl = consentScript.dataset.privacyUrl;
+const inspectletEnabled = consentScript.hasAttribute('data-inspectlet');
+const inspectletId = 1113787074;
 const analyticsId = 'G-RK73EBSPG1';
 let analyticsLoaded = false;
+
+function loadInspectlet() {
+    if (typeof window.__inspld !== 'undefined') return;
+
+    window.__insp = window.__insp || [];
+    window.__insp.push(['wid', inspectletId]);
+    window.__inspld = 1;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.id = 'inspsync';
+    const hour = Math.floor(Date.now() / 3600000);
+    script.src = 'https://cdn.inspectlet.com/inspectlet.js?wid=' + inspectletId + '&r=' + hour;
+    document.head.append(script);
+}
 
 function applyAnalyticsConsent(allowed) {
     window['ga-disable-' + analyticsId] = !allowed;
@@ -14,6 +32,8 @@ function applyAnalyticsConsent(allowed) {
                 document.cookie = expired + '; Domain=' + location.hostname;
             }
         }
+        // Reload after consent is cleared to stop the existing recorder.
+        if (inspectletEnabled && analyticsLoaded) window.location.reload();
         return;
     }
     if (analyticsLoaded) return;
@@ -29,24 +49,26 @@ function applyAnalyticsConsent(allowed) {
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
     document.head.append(tag);
 
-    // Add the owner's Inspectlet embed here once its site identifier is available.
+    if (inspectletEnabled) loadInspectlet();
 }
 
 window.cookieconsent.initialise({
     type: 'opt-in',
     revokable: true,
+    // Existing choices did not cover session recording.
+    cookie: { name: 'ca2_analytics_consent' },
     palette: {
         popup: { background: '#000' },
         button: { background: '#f1d600', text: '#000' }
     },
     content: {
-        message: 'Allow optional analytics cookies to help improve this website?',
+        message: 'Allow optional analytics and session recording to help improve this website?',
         allow: 'Allow analytics',
         deny: 'Decline',
         link: 'Privacy policy',
         href: privacyUrl
     },
-    onInitialise() { applyAnalyticsConsent(this.hasConsented()); },
-    onStatusChange() { applyAnalyticsConsent(this.hasConsented()); },
+    onInitialise() { applyAnalyticsConsent(this.getStatus() === 'allow'); },
+    onStatusChange() { applyAnalyticsConsent(this.getStatus() === 'allow'); },
     onRevokeChoice() { applyAnalyticsConsent(false); }
 });

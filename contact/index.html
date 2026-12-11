@@ -364,7 +364,7 @@
     <link rel="icon" href="../assets/img/favicons/favicon.ico">
     <link rel="stylesheet" href="../assets/css/cookieconsent.min.css">
     <script defer src="../assets/js/cookieconsent.min.js"></script>
-    <script defer src="../assets/js/consent.js" data-privacy-url="../privacy.html"></script>
+    <script defer src="../assets/js/consent.js" data-inspectlet data-privacy-url="../privacy.html"></script>
     <!-- Vinícius Miranda Nunes 83621 -->
 </head>
 
@@ -414,15 +414,15 @@
             <form id="email-form" method="POST" action="https://formspree.io/f/mzegeerl" class="form-split-form">
                 <div class="form-split-row">
                     <label for="full_name" class="text-white">Full Name</label>
-                    <input type="text" name="full_name" id="full_name" autocomplete="name" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
+                    <input type="text" name="full_name" id="full_name" autocomplete="name" required class="inspectlet-sensitive form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
                 </div>
                 <div class="form-split-row">
                     <label for="email_address" class="text-white">Email</label>
-                    <input type="email" name="email_address" id="email_address" autocomplete="email" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
+                    <input type="email" name="email_address" id="email_address" autocomplete="email" required class="inspectlet-sensitive form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
                 </div>
                 <div class="form-split-row">
                     <label for="form_message" class="text-white">How can I help you?</label>
-                    <textarea name="form_message" id="form_message" rows="3" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400"></textarea>
+                    <textarea name="form_message" id="form_message" rows="3" required class="inspectlet-sensitive form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400"></textarea>
                 </div>
                 <div class="form-split-footer">
                     <button type="submit" class="form-split-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-200">
