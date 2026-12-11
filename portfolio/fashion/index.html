@@ -1,156 +1,606 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FASHION | SUPER SNAZZY</title>
+    <title>Vinícius Miranda Nunes 83621 | Portfolio Project | Super Snazzy Fashion</title>
     <meta name="description" content="Discover hats, scarves, T-shirts and footwear at Super Snazzy. Fashion you will love at prices you can afford.">
     <meta name="theme-color" content="#0d6052">
-
-    <!-- Preload large image -->
+    <script src="../../assets/js/tailwind-browser.js"></script>
+    <link rel="stylesheet" href="../../assets/fonts/fonts.css">
     <link rel="preload" as="image" href="assets/videos/hero-still.jpg">
+    <!-- Lunevedy v2 Copy CSS: https://github.com/lunevedy/lunevedy.github.io/tree/50273880452c25c394ed0a7948435d38a7d23092/v2 -->
+    <style type="text/tailwindcss">
+/* ===== Hero (video background) ===== */
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/fashion.css">
+@layer components {
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
+    /* Layers, bottom to top:
+       1. poster   2. video   3. tinted overlay   4. headings */
 
-    <!-- Video controls -->
-    <script src="assets/fashion.js" defer></script>
+    .hero {
+        @apply relative isolate flex w-full items-center overflow-hidden px-8 py-16 md:px-12 md:py-20;
+    }
+
+    .hero-content {
+        @apply relative z-30 w-full max-w-5xl;
+    }
+
+    .hero-centre {
+        text-align: center;
+    }
+
+    .hero-centre .hero-content {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero h1 {
+        @apply font-sans text-5xl font-normal leading-[1.1] tracking-tight text-shadow-lg/30 md:text-7xl lg:text-8xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Larger H1: add hero-h1-large */
+    .hero h1.hero-h1-large {
+        @apply text-7xl md:text-8xl lg:text-9xl;
+    }
+
+    .hero h2 {
+        @apply mt-8 font-sans text-2xl font-normal leading-snug text-shadow-lg/30 md:text-3xl lg:text-4xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Larger H2: add hero-h2-large */
+    .hero h2.hero-h2-large {
+        @apply text-3xl md:text-4xl lg:text-5xl;
+    }
+
+    /* Video background: the poster shows until the video plays */
+    .hero-poster {
+        @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+        background-image: url("assets/videos/hero-still.jpg");
+    }
+
+    /* The video plays over the poster. Visitors who prefer reduced
+       motion see only the still poster. */
+    .hero-video {
+        @apply pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-center motion-reduce:hidden;
+    }
+
+    /* Tinted overlay */
+    .hero-overlay {
+        @apply pointer-events-none absolute inset-0 z-20;
+    }
+
+}
+
+/* ===== One-column section ===== */
+
+@layer components {
+
+    .one-col {
+        @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+    }
+
+    /* Single column with a maximum width from md up.
+       text-lg sets the size of 1ch for the max widths
+       (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
+    .one-col-content {
+        @apply mx-auto w-full text-lg md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
+    }
+
+    .one-col-centre {
+        @apply text-center;
+    }
+
+    .one-col h2 {
+        @apply font-light tracking-tight;
+        @apply text-4xl md:text-5xl xl:text-6xl;
+        @apply leading-12 md:leading-tight;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Larger heading: add one-col-large */
+    .one-col h2.one-col-large {
+        @apply text-5xl md:text-6xl xl:text-7xl;
+        @apply leading-13 md:leading-16 xl:leading-20;
+    }
+
+    .one-col p {
+        @apply mt-5 leading-relaxed;
+        @apply text-lg md:text-xl xl:text-2xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Larger paragraphs: add one-col-large or one-col-x-large */
+    .one-col p.one-col-large {
+        @apply leading-normal text-xl md:text-2xl xl:text-3xl;
+    }
+
+    .one-col p.one-col-x-large {
+        @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
+    }
+
+    .one-col h2 + p {
+        @apply mt-3;
+    }
+
+    /* Image: fills the column and scales down */
+    .one-col-image {
+        @apply mt-6 block h-auto w-full;
+    }
+
+    .one-col-image + p {
+        @apply mt-6;
+    }
+
+    /* Whatever comes first starts at the top */
+    .one-col-content > :first-child {
+        @apply mt-0;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .one-col-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .one-col-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .one-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col .one-col-badge + * {
+        @apply mt-0;
+    }
+
+    /* Buttons: links styled as buttons, after the text. Their style,
+       shape and colours are classes in the HTML. */
+    .one-col-buttons {
+        @apply mt-8 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .one-col-centre .one-col-buttons {
+        @apply justify-center;
+    }
+
+    .one-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .one-col-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .one-col-button:hover .one-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .one-col-button:hover .one-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+}
+
+/* ===== Four-column section ===== */
+
+@layer components {
+
+    .four-col {
+        @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+    }
+
+    /* Intro: centred above the columns, with a maximum width from md up.
+       text-lg sets the size of 1ch for the max widths
+       (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
+    .four-col-intro {
+        @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
+    }
+
+    .four-col-intro h2 {
+        @apply font-light tracking-tight;
+        @apply text-4xl md:text-5xl xl:text-6xl;
+        @apply leading-12 md:leading-tight;
+    }
+
+    /* Larger heading: add four-col-large */
+    .four-col-intro h2.four-col-large {
+        @apply text-5xl md:text-6xl xl:text-7xl;
+        @apply leading-13 md:leading-16 xl:leading-20;
+    }
+
+    .four-col-intro p {
+        @apply mt-3 leading-normal;
+        @apply text-xl md:text-2xl xl:text-3xl;
+    }
+
+    /* Larger intro text: add four-col-large */
+    .four-col-intro p.four-col-large {
+        @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
+    }
+
+    /* "Intro alignment: Left": add four-col-intro-left to the section.
+       The intro lines up with the left edge of the cards, and its
+       text stays a readable width. */
+    .four-col-intro-left .four-col-intro {
+        @apply max-w-[460px] text-left md:max-w-[1356px];
+    }
+
+    .four-col-small-2.four-col-intro-left .four-col-intro {
+        @apply max-w-[1356px];
+    }
+
+    .four-col-intro-left .four-col-intro > * {
+        /* Same widths as the centred intro. In px, because ch here would
+           be measured on each heading or paragraph's own, larger text. */
+        @apply md:max-w-[728px] lg:max-w-[910px] xl:max-w-[1160px];
+    }
+
+    /* Phones: one centred column no wider than the images (460px).
+       From md (768px): two columns. From xl (1280px): four columns. */
+    .four-col-grid {
+        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-18;
+    }
+
+    /* Optional: two columns on phones too */
+    .four-col-small-2 .four-col-grid {
+        @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-18;
+    }
+
+    .four-col-card {
+        @apply flex flex-col;
+    }
+
+    .four-col-card img {
+        @apply block h-auto w-full;
+    }
+
+    /* Fixed card text sizes, which suit the narrow columns */
+    .four-col-card h3 {
+        @apply mt-4 text-2xl md:text-2xl font-normal leading-snug;
+    }
+
+    .four-col-card p {
+        @apply mt-1 text-lg md:text-xl leading-normal;
+    }
+
+    /* Column background: coloured cards with padding and rounded corners;
+       the image runs edge to edge across the top. */
+    .four-col-card-bg .four-col-card {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .four-col-card-bg .four-col-card-body {
+        @apply px-6 pb-6;
+    }
+
+    /* Card icons: shown instead of the image. Size and colour are
+       classes in the HTML. */
+    .four-col-icon {
+        @apply block shrink-0;
+    }
+
+    .four-col-card-bg .four-col-icon {
+        @apply mx-6 mt-6;
+    }
+
+    /* Card borders: add four-col-bordered to the section. The card gets
+       padding, so the image sits inside the border. Thickness, corners,
+       shadow and colours are classes on each card in the HTML. */
+    .four-col-bordered .four-col-card {
+        @apply p-3;
+    }
+
+    .four-col-bordered .four-col-card-body {
+        @apply px-0 pb-0;
+    }
+
+    .four-col-bordered .four-col-icon {
+        @apply m-0;
+    }
+
+    /* Rounded cards: slightly smaller rounded corners on the image */
+    .four-col-bordered .four-col-card.rounded-xl img,
+    .four-col-bordered .four-col-card.rounded-xl .four-col-image {
+        @apply rounded-lg;
+    }
+
+    /* The image sits in a frame, so it can zoom within it on hover. */
+    .four-col-image {
+        @apply block overflow-hidden;
+    }
+
+    .four-col-image img,
+    .four-col-icon {
+        transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+
+    /* Whole card is a link: the button's clickable area stretches
+       over the card. Hovering anywhere on it (or tabbing to the
+       button) zooms and darkens the image, or enlarges the icon. */
+    .four-col-card:has(.four-col-button) {
+        @apply relative;
+    }
+
+    .four-col-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .four-col-card:has(.four-col-button:hover) .four-col-image img,
+    .four-col-card:has(.four-col-button:focus-visible) .four-col-image img {
+        transform: scale(1.05);
+        filter: brightness(0.85);
+    }
+
+    .four-col-card:has(.four-col-button:hover) .four-col-icon,
+    .four-col-card:has(.four-col-button:focus-visible) .four-col-icon {
+        transform: scale(1.1);
+    }
+
+    /* Bordered cards also lift slightly. Cards without a shadow
+       get a soft one while lifted. */
+    .four-col-bordered .four-col-card {
+        transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+    }
+
+    .four-col-bordered .four-col-card:has(.four-col-button:hover),
+    .four-col-bordered .four-col-card:has(.four-col-button:focus-visible) {
+        translate: 0 -4px;
+    }
+
+    .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:hover),
+    .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:focus-visible) {
+        box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+    }
+
+    /* Reduced motion: keep the darkening and shadow, drop the
+       zoom and lift */
+    @media (prefers-reduced-motion: reduce) {
+        .four-col-card .four-col-image img,
+        .four-col-card .four-col-icon {
+            transform: none !important;
+        }
+
+        .four-col-bordered .four-col-card {
+            translate: none !important;
+        }
+    }
+
+    /* Card buttons: the last item in each card. The card body stretches,
+       so buttons line up along the bottom of each row of cards. */
+    .four-col-card-body {
+        @apply flex flex-1 flex-col;
+    }
+
+    .four-col-buttons {
+        @apply mt-auto flex flex-wrap gap-4 pt-6;
+    }
+
+    /* A link styled as a button; its shape and colours are classes in the HTML. */
+    .four-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-base lg:text-lg font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Two cards on phones: a narrower button with smaller text
+       while the cards are narrow */
+    .four-col-small-2 .four-col-button {
+        @apply px-4 text-sm md:px-5 md:text-base lg:text-lg;
+    }
+
+    /* Optional icon after the button text */
+    .four-col-button-icon {
+        @apply size-4 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .four-col-button:hover .four-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .four-col-button:hover .four-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* "Card alignment: Centre": add four-col-cards-centre to the section.
+       Everything in each card is centred: icon, H3, text and button. */
+    .four-col-cards-centre .four-col-card {
+        @apply text-center;
+    }
+
+    .four-col-cards-centre .four-col-card .four-col-icon {
+        @apply mx-auto;
+    }
+
+    .four-col-cards-centre .four-col-buttons {
+        @apply justify-center;
+    }
+
+    /* Edited text stays plain and wraps safely */
+    .four-col-intro h2,
+    .four-col-intro p,
+    .four-col-card h3,
+    .four-col-card p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .four-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .four-col .four-col-badge + * {
+        @apply mt-0;
+    }
+
+}
+    </style>
+    <style>
+        header h1, header h2,
+        section h2, section h3, section p {
+            font-family: 'Playfair Display', serif;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding: 20px;
+        }
+
+        /* Preserve the video and scrolling controls for reduced motion. */
+        [hidden] { display: none !important; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+    <!-- Vinícius Miranda Nunes 83621 -->
 </head>
 <body>
-    <a class="skip-link" href="#collection">Skip to collection</a>
-
-    <!-- Header starts here -->
-    <header class="hero" id="top">
-
-        <div class="container-text">
-            <h1>SUPER SNAZZY</h1>
-            <p>Fashions you will love at prices you can afford.</p>
+<a class="sr-only focus:not-sr-only" href="#collection">Skip to collection</a>
+<!-- Hero -->
+<header class="hero hero-centre">
+    <div class="hero-poster" aria-hidden="true"></div>
+    <video class="hero-video hero__video" data-src="assets/videos/hero-video.mp4" autoplay muted loop playsinline poster="assets/videos/hero-still.jpg" aria-hidden="true"></video>
+    <div class="hero-overlay bg-black opacity-40" aria-hidden="true"></div>
+    <div class="hero-content">
+        <h1 class="hero-h1-large font-serif font-bold text-white tracking-[-0.050em]">SUPER SNAZZY</h1>
+        <h2 class="hero-h2-large font-serif text-white tracking-[-0.025em]">Fashions you will love at prices you can afford.</h2>
+    </div>
+    <button class="video-toggle absolute bottom-3 right-3 z-40 rounded border border-white bg-black px-3 py-2 text-white" type="button" hidden>Pause video</button>
+</header>
+<main>
+<!-- One-column section -->
+<section id="collection" class="one-col one-col-centre bg-green-800">
+    <div class="one-col-content">
+        <h2 class="text-white font-bold">Only the best for you</h2>
+        <p class="text-white">Welcome to Europe&#39;s number one fashion retailer. No one rivals our collection of <a class="underline" href="#hats">hats</a>, <a class="underline" href="#scarves">scarves</a>, <a class="underline" href="#t-shirts">t-shirts</a>, and <a class="underline" href="#footwear">footwear</a>. And we place <a class="underline" href="#service">customer satisfaction</a> at the heart of all we do.</p>
+    </div>
+</section>
+<!-- One-column section -->
+<section id="hats" class="one-col bg-slate-100">
+    <div class="one-col-content">
+        <h2 class="text-black font-bold">Hats</h2>
+        <p class="text-black">Shop our massive collection of fashion headwear, hats and caps. We are here to help you accessorise for every occasion. Add your logo or design to create your custom headwear.</p>
+        <img class="one-col-image" src="assets/img/hat.jpg" alt="Hats" loading="lazy" decoding="async">
+        <p class="text-black">Embroidered caps are a popular choice for uniforms, workwear or fashion and are an excellent way to develop a distinctive look for your brand. Personalised caps and hats are also a great way to enhance your visibility at an event.</p>
+        <div class="one-col-buttons">
+            <a href="#collection" class="one-col-button rounded-full bg-black text-white hover:bg-slate-800">
+                Shop the collection
+                <svg class="one-col-button-icon one-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
         </div>
-
-        <div class="container-media">
-            <video class="hero__video" poster="assets/videos/hero-still.jpg" data-src="assets/videos/hero-video.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    </div>
+</section>
+<!-- One-column section -->
+<section id="scarves" class="one-col bg-white">
+    <div class="one-col-content">
+        <h2 class="text-black font-bold">Scarves</h2>
+        <p class="text-black">Discover our beautiful range of scarves for all occasions in a wide variety of designs. Our carefully curated selection includes merino wool, cashmere blend, linen, and silk scarves.</p>
+        <img class="one-col-image" src="assets/img/scarves.jpg" alt="Scarves" loading="lazy" decoding="async">
+        <p class="text-black">Whether you are looking for a printed scarf, a silk scarf or a knitted wrap for keeping warm on those cold winter nights, you will be sure to find something you love in our collection.</p>
+        <div class="one-col-buttons">
+            <a href="#collection" class="one-col-button rounded-full bg-black text-white hover:bg-slate-800">
+                Shop the collection
+                <svg class="one-col-button-icon one-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
         </div>
+    </div>
+</section>
+<!-- One-column section -->
+<section id="t-shirts" class="one-col bg-slate-100">
+    <div class="one-col-content">
+        <h2 class="text-black font-bold">T-shirts</h2>
+        <p class="text-black">Be unique. Check out our vast collection of t-shirts ethically sourced from independent artists from around the globe. We offer the highest quality t-shirts on the Internet.</p>
+        <img class="one-col-image" src="assets/img/tee-shirts.jpg" alt="T shirts" loading="lazy" decoding="async">
+        <p class="text-black">Our order fulfilment team is obsessed with customer service. We have thousands of original designs across dozens of different product types – you are guaranteed to find something you love!</p>
+        <div class="one-col-buttons">
+            <a href="#collection" class="one-col-button rounded-full bg-black text-white hover:bg-slate-800">
+                Shop the collection
+                <svg class="one-col-button-icon one-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- One-column section -->
+<section id="footwear" class="one-col bg-white">
+    <div class="one-col-content">
+        <h2 class="text-black font-bold">Footwear</h2>
+        <p class="text-black">Shop our fabulous selection of women’s footwear right here. Our range includes all the latest trends and brands in shoes, boots, heels, wedges, trainers, sandals, and more. We have them all. Refresh your shoe closet with a pair from our online shoe store.</p>
+        <img class="one-col-image" src="assets/img/footwear.jpg" alt="Footwear" loading="lazy" decoding="async">
+        <p class="text-black">Whether you are after a pair of sleek sneakers, designer booties, or comfy sandals, our extensive collection of top brands will have you strutting with confidence!</p>
+        <div class="one-col-buttons">
+            <a href="#collection" class="one-col-button rounded-full bg-black text-white hover:bg-slate-800">
+                Shop the collection
+                <svg class="one-col-button-icon one-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Four-column section -->
+<section id="service" class="four-col four-col-cards-centre four-col-small-2 bg-green-800">
 
-        <div class="container-overlay" aria-hidden="true"></div>
+    <div class="four-col-intro">
+        <h2 class="text-white font-bold">Happy Customers</h2>
+        <p class="text-green-200">Over half of Super Snazzy customers are repeat purchasers.</p>
+    </div>
 
-        <button class="video-toggle" type="button" hidden>Pause video</button>
+    <div class="four-col-grid">
 
-    </header>
-    <!-- Header ends here -->
-
-    <!-- Main content with sections -->
-    <main>
-
-        <!-- Introduction -->
-        <section class="intro green" id="collection" aria-labelledby="intro-title">
-            <div class="measure">
-                <h2 id="intro-title">Only the best for you</h2>
-                <p>Welcome to Super Snazzy, your European fashion retailer. Discover our collections of <a href="#hats">hats</a>, <a href="#scarves">scarves</a>, <a href="#t-shirts">t-shirts</a> and <a href="#footwear">footwear</a>. We put <a href="#service">customer satisfaction</a> at the heart of everything we do.</p>
+        <article class="four-col-card">
+            <svg class="four-col-icon size-14 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            <div class="four-col-card-body">
+                <h3 class="text-green-200 font-bold">Fast Delivery</h3>
+                <p class="text-white">We ship all over Europe using only the best and fastest delivery services.</p>
             </div>
-        </section>
+        </article>
 
-        <!-- Hats -->
-        <section class="category category--grey" aria-labelledby="hats">
-            <div class="measure">
-                <h2 id="hats">Hats</h2>
-                <p>Explore our collection of hats and caps for every occasion. Choose your favourite style and make it your own with a custom logo or design.</p>
-                <figure>
-                    <img src="assets/img/hat.jpg" width="1278" height="640" alt="Woman wearing a wide-brimmed hat outdoors" loading="lazy" decoding="async">
-                </figure>
-                <p>Embroidered headwear gives uniforms, workwear and everyday outfits a distinctive finish. Personalised caps and hats can also help your team stand out at an event.</p>
-                <a class="shop-link" href="#collection" aria-label="Shop the collection — all categories">Shop the collection</a>
+        <article class="four-col-card">
+            <svg class="four-col-icon size-14 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 7.756a4.5 4.5 0 1 0 0 8.488M7.5 10.5h5.25m-5.25 3h5.25M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <div class="four-col-card-body">
+                <h3 class="text-green-200 font-bold">Lowest Prices</h3>
+                <p class="text-white">We shine on product quality and we will not be beaten on product prices.</p>
             </div>
-        </section>
+        </article>
 
-        <!-- Scarves -->
-        <section class="category" aria-labelledby="scarves">
-            <div class="measure">
-                <h2 id="scarves">Scarves</h2>
-                <p>Find a scarf for every occasion in our collection of prints and textures. The selection includes silk, linen, merino wool and cashmere blends.</p>
-                <figure>
-                    <img src="assets/img/scarves.jpg" width="1280" height="640" alt="Woman wearing a rust-coloured scarf" loading="lazy" decoding="async">
-                </figure>
-                <p>Pick a printed silk scarf for a splash of colour, a linen layer for mild days or a knitted wrap when the weather turns cold.</p>
-                <a class="shop-link" href="#collection" aria-label="Shop the collection — all categories">Shop the collection</a>
+        <article class="four-col-card">
+            <svg class="four-col-icon size-14 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+            <div class="four-col-card-body">
+                <h3 class="text-green-200 font-bold">Easy Returns</h3>
+                <p class="text-white">Our no-quibble return and refund policy is there whenever you need it.</p>
             </div>
-        </section>
+        </article>
 
-        <!-- T-shirts -->
-        <section class="category category--grey" aria-labelledby="t-shirts">
-            <div class="measure">
-                <h2 id="t-shirts">T-shirts</h2>
-                <p>Find a T-shirt that feels like you. Explore original designs from independent artists around the world, with styles to suit every day.</p>
-                <figure>
-                    <img src="assets/img/tee-shirts.jpg" width="1280" height="640" alt="Black and white striped T-shirt" loading="lazy" decoding="async">
-                </figure>
-                <p>Our team takes care of your order from selection to delivery. With original artwork across a wide range of designs and cuts, there’s plenty to discover.</p>
-                <a class="shop-link" href="#collection" aria-label="Shop the collection — all categories">Shop the collection</a>
+        <article class="four-col-card">
+            <svg class="four-col-icon size-14 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+            <div class="four-col-card-body">
+                <h3 class="text-green-200 font-bold">We Listen</h3>
+                <p class="text-white">Our staff are always ready to listen to your feedback - online and over the phone.</p>
             </div>
-        </section>
+        </article>
 
-        <!-- Footwear -->
-        <section class="category" aria-labelledby="footwear">
-            <div class="measure">
-                <h2 id="footwear">Footwear</h2>
-                <p>Refresh your wardrobe with our selection of women’s footwear. Browse the latest styles, from casual trainers and sandals to boots, heels and wedges.</p>
-                <figure>
-                    <img src="assets/img/footwear.jpg" width="1280" height="640" alt="Brown lace-up ankle boots" loading="lazy" decoding="async">
-                </figure>
-                <p>Find sleek trainers for days on the move, ankle boots to dress up an outfit or comfortable sandals for warmer weather.</p>
-                <a class="shop-link" href="#collection" aria-label="Shop the collection — all categories">Shop the collection</a>
-            </div>
-        </section>
-
-        <!-- Happy Customers -->
-        <section class="benefits green" id="service" aria-labelledby="service-title">
-            <h2 id="service-title">Happy Customers</h2>
-            <p class="benefits__intro">Over half of Super Snazzy customers are repeat purchasers.</p>
-            <ul class="benefits__grid">
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2 5h12v12H2zM14 9h4l4 4v4h-8" />
-                        <circle cx="6" cy="18" r="2" />
-                        <circle cx="18" cy="18" r="2" />
-                    </svg>
-                    <h3>Fast Delivery</h3>
-                    <p>We deliver across Europe with trusted shipping partners.</p>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"
-     fill="none"
-     stroke="currentColor"
-     stroke-width="1.8"
-     stroke-linecap="round"
-     stroke-linejoin="round"
-     aria-hidden="true">
-    <path d="M19 5a8 8 0 1 0 0 14" />
-    <path d="M3 10h12M3 14h10" />
-</svg>
-                    <h3>Lowest Prices</h3>
-                    <p>Discover quality fashion at prices that fit your budget.</p>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5" />
-                    </svg>
-                    <h3>Easy Returns</h3>
-                    <p>Our straightforward returns policy makes it easy to send items back.</p>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2 4h15v10H8l-4 4v-4H2zM17 8h5v11h-2v3l-4-3h-5v-5" />
-                    </svg>
-                    <h3>We Listen</h3>
-                    <p>Get in touch online or by phone to share your feedback.</p>
-                </li>
-            </ul>
-        </section>
-
-    </main>
+    </div>
+</section>
+</main>
+<script src="assets/fashion.js" defer></script>
 </body>
 </html>
