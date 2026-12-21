@@ -471,27 +471,33 @@
 }
 
     </style>
-    <link rel="icon" href="../assets/img/favicons/favicon.ico">
     <link rel="stylesheet" href="../assets/css/cookieconsent.min.css">
     <script defer src="../assets/js/cookieconsent.min.js"></script>
     <script defer src="../assets/js/consent.js" data-privacy-url="../privacy.html"></script>
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <link rel="stylesheet" href="../assets/css/custom.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicons/ca3/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicons/ca3/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicons/ca3/favicon-16x16.png">
+    <link rel="icon" href="../assets/img/favicons/ca3/favicon.ico">
+    <link rel="manifest" href="../assets/img/favicons/ca3/site.webmanifest">
     <!-- Vinícius Miranda Nunes 83621 -->
 </head>
 
 <body>
 
-    <nav class="site-nav bg-slate-900" aria-label="Main">
+    <nav class="site-nav bg-[var(--brand-primary)]" aria-label="Main">
     <div class="site-nav-bar">
-        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Vinícius Miranda Nunes"></a>
-        <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/brand/logo-2.svg" alt="Vinícius Miranda Nunes"></a>
+        <button type="button" class="site-nav-toggle text-[color:var(--brand-secondary)]" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
             <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
-        <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
-            <li><a href="../index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">HOME</a></li>
-            <li><a href="../portfolio/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">PORTFOLIO</a></li>
-            <li><a href="index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300" aria-current="page">STORE</a></li>
-            <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500">CONTACT</a></li>
+        <ul id="site-nav-menu" class="site-nav-menu bg-[var(--brand-primary)]">
+            <li><a href="../index.html" class="site-nav-link text-[color:var(--brand-secondary)] hover:text-[color:var(--brand-secondary)] aria-[current=page]:text-[color:var(--brand-accent)]">HOME</a></li>
+            <li><a href="../portfolio/index.html" class="site-nav-link text-[color:var(--brand-secondary)] hover:text-[color:var(--brand-secondary)] aria-[current=page]:text-[color:var(--brand-accent)]">PORTFOLIO</a></li>
+            <li><a href="index.html" class="site-nav-link text-[color:var(--brand-secondary)] hover:text-[color:var(--brand-secondary)] aria-[current=page]:text-[color:var(--brand-accent)]" aria-current="page">STORE</a></li>
+            <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-[var(--brand-accent)] text-[color:var(--brand-primary)] hover:bg-[var(--brand-secondary)]">CONTACT</a></li>
         </ul>
     </div>
 </nav>
@@ -499,10 +505,10 @@
 
 
 <!-- Hero -->
-<header class="hero bg-sky-950">
+<header class="hero bg-[var(--brand-primary)]">
     <div class="hero-content">
-        <h1 class="text-sky-300 tracking-[-0.050em]">Store</h1>
-        <h2 class="text-slate-300 tracking-[-0.025em]">A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.</h2>
+        <h1 class="text-[color:var(--brand-accent)] tracking-[-0.050em]">Store</h1>
+        <h2 class="text-[color:var(--brand-secondary)] tracking-[-0.025em]">A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.</h2>
     </div>
 </header>
 
@@ -511,17 +517,17 @@
     <main>
 
 <!-- Four-column section -->
-<section class="four-col four-col-cards-centre  bg-slate-900">
+<section class="four-col four-col-cards-centre  bg-[var(--brand-primary)]">
 
     <div class="four-col-grid">
 
         <article class="four-col-card">
             <div class="four-col-image"><a href="https://www.amazon.ie/dp/1925836363" class="block"><img src="assets/img/book-1.png" alt="The Principles of Beautiful Web Design" loading="lazy" decoding="async" width="300" height="372"></a></div>
             <div class="four-col-card-body">
-                <h3 class="text-white italic">The Principles of Beautiful Web Design</h3>
-                <p class="text-white">Jason Beaird &amp; Alex Walker</p>
+                <h3 class="text-[color:var(--brand-secondary)] italic">The Principles of Beautiful Web Design</h3>
+                <p class="text-[color:var(--brand-secondary)]">Jason Beaird &amp; Alex Walker</p>
                 <div class="four-col-buttons">
-                    <a href="https://www.amazon.ie/dp/1925836363" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                    <a href="https://www.amazon.ie/dp/1925836363" class="four-col-button rounded-lg bg-[var(--brand-accent)] text-[color:var(--brand-primary)] hover:bg-[var(--brand-secondary)]">
                         Buy Now
                         <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
                     </a>
@@ -532,10 +538,10 @@
         <article class="four-col-card">
             <div class="four-col-image"><a href="https://www.amazon.ie/dp/1849693188" class="block"><img src="assets/img/book-2.png" alt="Responsive Web Design with HTML5 and CSS3" loading="lazy" decoding="async" width="300" height="372"></a></div>
             <div class="four-col-card-body">
-                <h3 class="text-white italic">Responsive Web Design</h3>
-                <p class="text-white">Ben Frain</p>
+                <h3 class="text-[color:var(--brand-secondary)] italic">Responsive Web Design</h3>
+                <p class="text-[color:var(--brand-secondary)]">Ben Frain</p>
                 <div class="four-col-buttons">
-                    <a href="https://www.amazon.ie/dp/1849693188" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                    <a href="https://www.amazon.ie/dp/1849693188" class="four-col-button rounded-lg bg-[var(--brand-accent)] text-[color:var(--brand-primary)] hover:bg-[var(--brand-secondary)]">
                         Buy Now
                         <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
                     </a>
@@ -546,10 +552,10 @@
         <article class="four-col-card">
             <div class="four-col-image"><a href="https://www.amazon.ie/dp/0648053709" class="block"><img src="assets/img/book-3.png" alt="The Complete Website Planning Guide" loading="lazy" decoding="async"></a></div>
             <div class="four-col-card-body">
-                <h3 class="text-white italic">The Complete Website Planning Guide</h3>
-                <p class="text-white">Darryl King</p>
+                <h3 class="text-[color:var(--brand-secondary)] italic">The Complete Website Planning Guide</h3>
+                <p class="text-[color:var(--brand-secondary)]">Darryl King</p>
                 <div class="four-col-buttons">
-                    <a href="https://www.amazon.ie/dp/0648053709" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                    <a href="https://www.amazon.ie/dp/0648053709" class="four-col-button rounded-lg bg-[var(--brand-accent)] text-[color:var(--brand-primary)] hover:bg-[var(--brand-secondary)]">
                         Buy Now
                         <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
                     </a>
@@ -560,10 +566,10 @@
         <article class="four-col-card">
             <div class="four-col-image"><a href="https://www.amazon.ie/dp/1706664680" class="block"><img src="assets/img/book-4.png" alt="Making Your Website Work" loading="lazy" decoding="async"></a></div>
             <div class="four-col-card-body">
-                <h3 class="text-white italic">Making Your <br>Website Work</h3>
-                <p class="text-white">Gill Andrews</p>
+                <h3 class="text-[color:var(--brand-secondary)] italic">Making Your <br>Website Work</h3>
+                <p class="text-[color:var(--brand-secondary)]">Gill Andrews</p>
                 <div class="four-col-buttons">
-                    <a href="https://www.amazon.ie/dp/1706664680" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                    <a href="https://www.amazon.ie/dp/1706664680" class="four-col-button rounded-lg bg-[var(--brand-accent)] text-[color:var(--brand-primary)] hover:bg-[var(--brand-secondary)]">
                         Buy Now
                         <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
                     </a>
@@ -579,28 +585,28 @@
 
 <!-- Footer: replaces the empty <footer> in the starter page -->
 <footer class="site-footer">
-    <div class="site-footer-main bg-sky-950">
+    <div class="site-footer-main bg-[var(--brand-primary)]">
         <div class="site-footer-inner">
-            <p class="site-footer-name text-white font-bold">Vinícius Miranda Nunes</p>
-            <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
+            <p class="site-footer-name text-[color:var(--brand-secondary)] font-bold">Vinícius Miranda Nunes</p>
+            <p class="site-footer-tagline text-[color:var(--brand-secondary)] italic">Frontend Developer</p>
             <nav class="site-footer-nav" aria-label="Footer">
                 <ul class="site-footer-links">
-                    <li><a href="../index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
-                    <li><a href="../portfolio/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Portfolio</a></li>
-                    <li><a href="index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
-                    <li><a href="../contact/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Contact</a></li>
+                    <li><a href="../index.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Home</a></li>
+                    <li><a href="../portfolio/index.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Portfolio</a></li>
+                    <li><a href="index.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Store</a></li>
+                    <li><a href="../contact/index.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Contact</a></li>
 
-                    <li><a href="../privacy.html" class="site-footer-link text-sky-300 hover:text-sky-100">Legal &amp; Privacy</a></li>
-                    <li><a href="../exercises.html" class="site-footer-link text-sky-300 hover:text-sky-100">Exercises</a></li>
+                    <li><a href="../privacy.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Legal &amp; Privacy</a></li>
+                    <li><a href="../exercises.html" class="site-footer-link text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]">Exercises</a></li>
                 </ul>
             </nav>
             <ul class="site-footer-social" aria-label="Social media">
-                <li><a href="https://github.com/ViniciusSkills/ViniciusSkills.github.io" aria-label="GitHub" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+                <li><a href="https://github.com/ViniciusSkills/ViniciusSkills.github.io" aria-label="GitHub" class="text-[color:var(--brand-accent)] hover:text-[color:var(--brand-secondary)]"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
             </ul>
         </div>
     </div>
-    <div class="site-footer-bottom bg-slate-900">
-        <p class="text-slate-200">Copyright © 2026 Vinícius Miranda Nunes. All rights reserved.</p>
+    <div class="site-footer-bottom bg-[var(--brand-primary)]">
+        <p class="text-[color:var(--brand-secondary)]">Copyright © 2026 Vinícius Miranda Nunes. All rights reserved.</p>
     </div>
 </footer>
 <script src="../assets/js/menus.js"></script>

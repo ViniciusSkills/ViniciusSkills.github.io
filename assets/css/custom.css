@@ -1,0 +1,40 @@
+/* CA3 personal brand colours and Google Fonts for the portfolio templates. */
+@font-face {
+    font-family: "Josefin Sans";
+    src: url("../fonts/josefin-sans-latin-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Josefin Sans";
+    src: url("../fonts/josefin-sans-latin-600-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Josefin Sans";
+    src: url("../fonts/josefin-sans-latin-700-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --brand-primary: #313131;
+    --brand-secondary: #FDFDFD;
+    --brand-accent: #D4AF37;
+}
+
+body {
+    background-color: var(--brand-primary);
+    color: var(--brand-secondary);
+    font-family: Inter, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .site-footer-name {
+    font-family: "Josefin Sans", sans-serif;
+}
